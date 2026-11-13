@@ -5344,6 +5344,8 @@ async def supervisor_loop():
             missing_token_logged = False
             logger.info("🚀 بدء تشغيل البوت...")
             bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=None))
+            await bot.delete_webhook(drop_pending_updates=False)
+            logger.info("Telegram webhook removed; polling can start.")
             dp = Dispatcher(storage=MemoryStorage())
             dp.include_router(router)
             
