@@ -1,0 +1,4 @@
+Khaled Digital safe source bundle
+Included: application source, safe bot template, UI assets, configuration examples, and tests.
+Excluded intentionally: .env, Replit secret values, runtime databases, Telegram user/message data, subbots.json, generated child-bot scripts, camera captures/history, logs, and older archives.
+Re-enter deployment secrets through Replit Secrets.

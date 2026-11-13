@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 بوت خالد الرقمي</h1>
+            <p class="subtitle">كاميرا AI - تحليل ذكي للصور</p>
+            <p class="owner">👤 المرجعية: {{ owner }}</p>
+        </div>
+
+        <div class="notice">
+            <strong>الخصوصية:</strong>
+            لا تبدأ الكاميرا إلا بعد ضغطك على تشغيل ومنح المتصفح الإذن. تُحلَّل الصورة عبر Gemini
+            ولا تُحفظ على الخادم. لا تُرسل إلى تيليجرام إلا إذا كان الإرسال مهيأً وفعّلت الموافقة أدناه.
+        </div>
+
+        <div class="camera-section">
+            <div class="video-wrapper">
+                <video id="video" autoplay playsinline muted></video>
+                <canvas id="canvas" style="display:none;"></canvas>
+                <div id="placeholder" class="placeholder">
+                    <div class="placeholder-icon">📷</div>
+                    <p>اضغط "تشغيل الكاميرا" للبدء</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">
+                    <span>▶️</span> تشغيل الكاميرا
+                </button>
+                <button id="captureBtn" class="btn btn-success" disabled>
+                    <span>📸</span> التقاط وتحليل
+                </button>
+                <button id="autoBtn" class="btn btn-warning" disabled>
+                    <span>🔄</span> تلقائي (30ث)
+                </button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>
+                    <span>⏹</span> إيقاف الكاميرا
+                </button>
+            </div>
+            <label class="send-consent">
+                <input id="channelConsent" type="checkbox" {% if not can_send_to_channel %}disabled{% endif %}>
+                أوافق على إرسال الصور ونتائجها إلى قناة الرؤية عند تفعيل الوضع التلقائي.
+            </label>
+            {% if not can_send_to_channel %}
+            <p class="privacy-note">الإرسال إلى القناة متوقف حتى تهيئة الصلاحية ومعرّف القناة.</p>
+            {% endif %}
+        </div>
+
+        <div id="status" class="status hidden">
+            <div class="spinner"></div>
+            <span id="statusText">جاري...</span>
+        </div>
+
+        <div id="result" class="result hidden">
+            <h2>📋 نتيجة التحليل</h2>
+            <div id="imagePreview" class="image-preview"></div>
+            <div id="analysisText" class="analysis-text"></div>
+            <div class="result-actions">
+                <a id="downloadBtn" class="btn btn-primary" download>
+                    <span>⬇️</span> حفظ في الموبايل
+                </a>
+                <button id="newCaptureBtn" class="btn btn-success">
+                    <span>📸</span> صورة جديدة
+                </button>
+            </div>
+            <div class="result-meta">
+                <span id="resultMeta"></span>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>✨ المميزات</h2>
+            <div class="features-grid">
+                <div class="feature">🧠 Gemini AI</div>
+                <div class="feature">🖼️ تحليل صور</div>
+                <div class="feature">🧹 لا حفظ دائم</div>
+                <div class="feature">📡 إرسال بموافقتك</div>
+                <div class="feature">🔄 تلقائي بعد تفعيله</div>
+                <div class="feature">🔐 دخول محمي</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const placeholder = document.getElementById('placeholder');
+        const startBtn = document.getElementById('startBtn');
+        const captureBtn = document.getElementById('captureBtn');
+        const autoBtn = document.getElementById('autoBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const channelConsent = document.getElementById('channelConsent');
+        const status = document.getElementById('status');
+        const statusText = document.getElementById('statusText');
+        const result = document.getElementById('result');
+        const imagePreview = document.getElementById('imagePreview');
+        const analysisText = document.getElementById('analysisText');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const newCaptureBtn = document.getElementById('newCaptureBtn');
+        const resultMeta = document.getElementById('resultMeta');
+
+        let stream = null;
+        let autoInterval = null;
+        let lastCaptureData = '';
+        let captureInProgress = false;
+
+        // تشغيل الكاميرا
+        startBtn.addEventListener('click', async () => {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
+                    audio: false
+                });
+                video.srcObject = stream;
+                placeholder.style.display = 'none';
+                startBtn.disabled = true;
+                captureBtn.disabled = false;
+                autoBtn.disabled = false;
+                stopBtn.disabled = false;
+                showStatus('✅ الكاميرا تعمل...');
+                setTimeout(hideStatus, 2000);
+            } catch (err) {
+                showStatus('❌ خطأ: ' + err.message);
+            }
+        });
+
+        // التقاط
+        captureBtn.addEventListener('click', () => captureAndSend());
+        stopBtn.addEventListener('click', stopCamera);
+        newCaptureBtn.addEventListener('click', () => {
+            result.classList.add('hidden');
+            captureAndSend();
+        });
+
+        // تلقائي
+        autoBtn.addEventListener('click', () => {
+            if (autoInterval) {
+                clearInterval(autoInterval);
+                autoInterval = null;
+                autoBtn.innerHTML = '<span>🔄</span> تلقائي (30ث)';
+                showStatus('⏸️ تم إيقاف التلقائي');
+                setTimeout(hideStatus, 2000);
+            } else {
+                autoInterval = setInterval(captureAndSend, 30000);
+                autoBtn.innerHTML = '<span>⏸️</span> إيقاف التلقائي';
+                showStatus('✅ التلقائي مفعّل (كل 30 ثانية)');
+                setTimeout(hideStatus, 3000);
+            }
+        });
+
+        // التقاط وإرسال
+        async function captureAndSend() {
+            if (!stream || captureInProgress) return;
+            captureInProgress = true;
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0);
+            
+            const imageData = canvas.toDataURL('image/jpeg', 0.85);
+            lastCaptureData = imageData;
+            
+            showStatus('📤 جاري الإرسال إلى Gemini...');
+            
+            try {
+                const response = await fetch('/api/vision/capture', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        image: imageData,
+                        source: 'web_camera',
+                        send_to_channel: Boolean(channelConsent && channelConsent.checked),
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && response.ok) {
+                    if (data.telegram_sent) {
+                        showStatus('✅ اكتمل التحليل والإرسال بموافقتك.');
+                    } else if (channelConsent && channelConsent.checked) {
+                        showStatus('⚠️ اكتمل التحليل، لكن لم يتم الإرسال إلى القناة.');
+                    } else {
+                        showStatus('✅ اكتمل التحليل؛ لم تُرسل الصورة إلى القناة.');
+                    }
+                    showResult(data);
+                } else {
+                    showStatus('❌ ' + (data.error || 'تعذر تحليل الصورة.'));
+                }
+            } catch (err) {
+                showStatus('❌ خطأ: ' + err.message);
+            } finally {
+                captureInProgress = false;
+            }
+            
+            setTimeout(hideStatus, 3000);
+        }
+
+        // عرض النتيجة مع زر التحميل
+        function showResult(data) {
+            const preview = document.createElement('img');
+            preview.src = lastCaptureData;
+            preview.alt = 'الصورة التي طلبت تحليلها';
+            imagePreview.replaceChildren(preview);
+            analysisText.textContent = data.analysis || 'لم تُرجع خدمة الرؤية تحليلاً.';
+            analysisText.style.whiteSpace = 'pre-line';
+            downloadBtn.href = lastCaptureData;
+            downloadBtn.download = data.filename || 'vision-capture.jpg';
+            resultMeta.textContent = `📦 ${(data.size/1024).toFixed(1)}KB | 🕐 ${new Date().toLocaleString('ar')}`;
+            
+            result.classList.remove('hidden');
+            result.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function formatAnalysis(text) {
+            return text
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>')
+                .replace(/^(\d+)\)/gm, '<br><strong>$1)</strong>');
+        }
+
+        function showStatus(text) {
+            statusText.textContent = text;
+            status.classList.remove('hidden');
+        }
+
+        function stopCamera() {
+            if (autoInterval) {
+                clearInterval(autoInterval);
+                autoInterval = null;
+            }
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            video.srcObject = null;
+            placeholder.style.display = '';
+            startBtn.disabled = false;
+            captureBtn.disabled = true;
+            autoBtn.disabled = true;
+            stopBtn.disabled = true;
+            autoBtn.innerHTML = '<span>🔄</span> تلقائي (30ث)';
+            showStatus('⏹ أُوقفت الكاميرا.');
+            setTimeout(hideStatus, 2500);
+        }
+
+        function hideStatus() {
+            status.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
