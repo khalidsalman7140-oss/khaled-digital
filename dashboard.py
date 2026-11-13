@@ -1,8 +1,8 @@
-﻿"""
-â•”â•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•—
-â•‘     ظ„ظˆط­ط© طھط­ظƒظ… ط¨ظˆطھ ط®ط§ظ„ط¯ ط§ظ„ط±ظ‚ظ…ظٹ â€” Dashboard v2.0            â•‘
-â•‘   aiohttp (no Jinja2) | port 5000                          â•‘
-â•ڑâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•گâ•‌
+"""
+╔══════════════════════════════════════════════════════════════╗
+║     لوحة تحكم بوت خالد الرقمي — Dashboard v2.0            ║
+║   aiohttp (no Jinja2) | port 5000                          ║
+╚══════════════════════════════════════════════════════════════╝
 """
 
 import asyncio
@@ -27,7 +27,7 @@ from PIL import Image
 
 load_dotenv()
 
-# â”€â”€â”€ Config â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─── Config ───────────────────────────────────────────────────
 BASE_DIR   = Path(__file__).parent
 DATA_DIR   = BASE_DIR / "data"
 DB_FILE    = DATA_DIR / "bot.db"
@@ -64,7 +64,7 @@ except ValueError:
     PLATFORM_URL = ""
 PLATFORM_NAV = (
     f'<a class="nav-a" href="{PLATFORM_URL}" target="_blank" rel="noopener">'
-    '<span class="ni">ًںŒگ</span>ظ…ظ†طµط© ط®ط§ظ„ط¯</a>'
+    '<span class="ni">🌐</span>منصة خالد</a>'
     if PLATFORM_URL
     else ""
 )
@@ -83,7 +83,7 @@ def _vision_channel_available() -> bool:
         return False
 
 
-# â”€â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─── Helpers ──────────────────────────────────────────────────
 def _make_token():
     return secrets.token_hex(24)
 
@@ -169,23 +169,23 @@ def _get_stats() -> dict:
         "feature_count": len(feat.get("features", [])),
     }
 
-# â”€â”€â”€ AI â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─── AI ───────────────────────────────────────────────────────
 async def _ai_feature_agent(prompt: str, kind: str = "feature", public: bool = True) -> dict:
-    system = """ط£ظ†طھ ظ…ط³ط§ط¹ط¯ طھظ‚ظ†ظٹ ظٹظƒطھط¨ ظ…ط³ظˆط¯ط© ظ…ظ‚طھط±ط­ ظ„ظ…ظٹط²ط© ط¨ظˆطھ Telegram ط¨ظ„ط؛ط© Python.
-ظ„ط§ طھط¯ظ‘ط¹ظگ ط£ظ†ظƒ ط«ط¨ظ‘طھ ط§ظ„ظ…ظٹط²ط© ط£ظˆ ظپط¹ظ‘ظ„طھظ‡ط§. ط§ظ„ط´ظٹظپط±ط© ط§ظ„ظ†ط§طھط¬ط© ظ„ظ„ظ…ط±ط§ط¬ط¹ط© ظپظ‚ط· ظˆظ„ط§ طھظڈظ†ظپط° طھظ„ظ‚ط§ط¦ظٹط§ظ‹.
-ط£ط¬ط¨ ط¨طھظ†ط³ظٹظ‚ JSON ظپظ‚ط·:
-{"feature_name":"ط§ط³ظ… ط§ظ„ظ…ظٹط²ط©","description":"ظˆطµظپ","commands":["/cmd"],"code":"ظ…ط³ظˆط¯ط© ظƒظˆط¯ Python","status":"draft"}"""
+    system = """أنت مساعد تقني يكتب مسودة مقترح لميزة بوت Telegram بلغة Python.
+لا تدّعِ أنك ثبّت الميزة أو فعّلتها. الشيفرة الناتجة للمراجعة فقط ولا تُنفذ تلقائياً.
+أجب بتنسيق JSON فقط:
+{"feature_name":"اسم الميزة","description":"وصف","commands":["/cmd"],"code":"مسودة كود Python","status":"draft"}"""
     headers = {"Authorization": f"Bearer {OPENROUTER_KEY}", "Content-Type": "application/json"}
     instructions = _load_json(INSTRUCTIONS_FILE, {"instructions": []}).get("instructions", [])
     if instructions:
-        system += "\nطھط¹ظ„ظٹظ…ط§طھ ط§ظ„ظ…ط§ظ„ظƒ ط§ظ„ط¥ط¶ط§ظپظٹط©:\n" + "\n".join(
+        system += "\nتعليمات المالك الإضافية:\n" + "\n".join(
             f"- {str(item.get('text', item))[:500]}" for item in instructions[-10:]
         )
     payload = {
         "model": OPENROUTER_MODEL,
         "messages": [
             {"role": "system", "content": system},
-            {"role": "user", "content": f"ط£ط¶ظپ ظ‡ط°ظ‡ ط§ظ„ظ…ظٹط²ط© ظ„ظ„ط¨ظˆطھ: {prompt}"}
+            {"role": "user", "content": f"أضف هذه الميزة للبوت: {prompt}"}
         ],
         "max_tokens": 3000,
     }
@@ -205,7 +205,7 @@ async def _ai_feature_agent(prompt: str, kind: str = "feature", public: bool = T
                             for item in content if isinstance(item, dict)
                         )
                     if not content:
-                        raise ValueError("ط§ظ„ظ†ظ…ظˆط°ط¬ ط£ط¹ط§ط¯ ط§ط³طھط¬ط§ط¨ط© ظپط§ط±ط؛ط©")
+                        raise ValueError("النموذج أعاد استجابة فارغة")
                     import re
                     m = re.search(r'\{.*\}', content, re.DOTALL)
                     if m:
@@ -225,7 +225,7 @@ async def _ai_feature_agent(prompt: str, kind: str = "feature", public: bool = T
                     _save_json(FEATURES_FILE, feat)
                     return result
     except Exception as e:
-        return {"error": str(e), "status": "failed", "feature_name": "ط®ط·ط£"}
+        return {"error": str(e), "status": "failed", "feature_name": "خطأ"}
 
 async def _ai_chat(message: str) -> str:
     headers = {"Authorization": f"Bearer {OPENROUTER_KEY}", "Content-Type": "application/json"}
@@ -237,9 +237,9 @@ async def _ai_chat(message: str) -> str:
         "model": OPENROUTER_MODEL,
         "messages": [
             {"role": "system", "content": (
-                "ط£ظ†طھ ظ…ط³ط§ط¹ط¯ ظ„ظˆط­ط© طھط­ظƒظ… ط¨ظˆطھ ط®ط§ظ„ط¯. ط£ط¬ط¨ ط¨ط§ظ„ط¹ط±ط¨ظٹط© ط¨ظˆط¶ظˆط­ ظˆط§ط®طھطµط§ط±. "
-                "ظ„ط§ طھط¯ظ‘ط¹ظگ طھظ†ظپظٹط° ط´ظٹط، ظ„ظ… ظٹط­ط¯ط« ظپط¹ظ„ظٹط§ظ‹ ظˆظ„ط§ طھط¹ط±ط¶ ط®ط·ظˆط§طھ ط§ظ„طھظپظƒظٹط±. "
-                + ("\nطھط¹ظ„ظٹظ…ط§طھ ط§ظ„ظ…ط§ظ„ظƒ:\n" + owner_rules if owner_rules else "")
+                "أنت مساعد لوحة تحكم بوت خالد. أجب بالعربية بوضوح واختصار. "
+                "لا تدّعِ تنفيذ شيء لم يحدث فعلياً ولا تعرض خطوات التفكير. "
+                + ("\nتعليمات المالك:\n" + owner_rules if owner_rules else "")
             )},
             {"role": "user", "content": message}
         ],
@@ -260,10 +260,10 @@ async def _ai_chat(message: str) -> str:
                             str(item.get("text", ""))
                             for item in content if isinstance(item, dict)
                         )
-                    return content or "ظ„ظ… ظٹظڈط±ط¬ط¹ ط§ظ„ظ†ظ…ظˆط°ط¬ ظ†طµط§ظ‹."
+                    return content or "لم يُرجع النموذج نصاً."
     except:
         pass
-    return "ط¹ط°ط±ط§ظ‹طŒ ط®ط·ط£ ظپظٹ ط§ظ„ط§طھطµط§ظ„."
+    return "عذراً، خطأ في الاتصال."
 
 async def _broadcast_msgs(text: str):
     sent, failed = 0, 0
@@ -294,12 +294,12 @@ async def _broadcast_msgs(text: str):
             conn.close()
     return sent, failed
 
-# â”€â”€â”€ HTML Pages â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─── HTML Pages ───────────────────────────────────────────────
 LOGIN_HTML = """<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„ â€” ط¨ظˆطھ ط®ط§ظ„ط¯</title>
+<title>تسجيل الدخول — بوت خالد</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);min-height:100vh;display:flex;align-items:center;justify-content:center;direction:rtl}
@@ -322,17 +322,17 @@ input[type=password]:focus{border-color:#7c6bff;background:rgba(124,107,255,.1)}
 </head>
 <body>
 <div class="card">
-  <div class="logo">ًں¤–</div>
-  <h1>ط¨ظˆطھ ط®ط§ظ„ط¯ ط§ظ„ط±ظ‚ظ…ظٹ</h1>
-  <p class="sub">ظ„ظˆط­ط© ط§ظ„طھط­ظƒظ… ط§ظ„ظ…طھظƒط§ظ…ظ„ط©</p>
+  <div class="logo">🤖</div>
+  <h1>بوت خالد الرقمي</h1>
+  <p class="sub">لوحة التحكم المتكاملة</p>
   {error_block}
   <form method="POST" action="/login">
-    <label>ًں”گ ظƒظ„ظ…ط© ط§ظ„ظ…ط±ظˆط±</label>
-    <input type="password" name="password" placeholder="ط£ط¯ط®ظ„ ظƒظ„ظ…ط© ط§ظ„ظ…ط±ظˆط±" required autofocus>
-    <button type="submit" class="btn">ًںڑ€ ط¯ط®ظˆظ„</button>
+    <label>🔐 كلمة المرور</label>
+    <input type="password" name="password" placeholder="أدخل كلمة المرور" required autofocus>
+    <button type="submit" class="btn">🚀 دخول</button>
   </form>
   <div class="links">
-    <a href="https://t.me/khaleddigitalbot" target="_blank">ًں¤– ط§ظ„ط¨ظˆطھ</a>
+    <a href="https://t.me/khaleddigitalbot" target="_blank">🤖 البوت</a>
   </div>
 </div>
 </body>
@@ -347,9 +347,9 @@ def _dashboard_html(s: dict) -> str:
         f"<td>{esc(b.get('owner','?'))}</td>"
         f"<td>{', '.join(b.get('features',[]))}</td>"
         f"<td>{str(b.get('created',''))[:10]}</td>"
-        f"<td><span class='badge-green'>ًںں¢ ظ†ط´ط·</span></td></tr>"
+        f"<td><span class='badge-green'>🟢 نشط</span></td></tr>"
         for b in s["bots"]
-    ) or "<tr><td colspan='6' style='text-align:center;color:#666;padding:30px'>ظ„ط§ طھظˆط¬ط¯ ط¨ظˆطھط§طھ ظپط±ط¹ظٹط©</td></tr>"
+    ) or "<tr><td colspan='6' style='text-align:center;color:#666;padding:30px'>لا توجد بوتات فرعية</td></tr>"
 
     users_rows = "".join(
         f"<tr><td style='font-family:monospace;color:#888'>{esc(u.get('uid',''))}</td>"
@@ -358,13 +358,13 @@ def _dashboard_html(s: dict) -> str:
         f"<td>{str(u.get('last_seen',''))[:16]}</td>"
         f"<td><span class='badge-blue'>{esc(u.get('msg_count',0))}</span></td></tr>"
         for u in s["recent_users"]
-    ) or "<tr><td colspan='5' style='text-align:center;color:#666;padding:20px'>ظ„ط§ ظٹظˆط¬ط¯ ظ…ط³طھط®ط¯ظ…ظˆظ†</td></tr>"
+    ) or "<tr><td colspan='5' style='text-align:center;color:#666;padding:20px'>لا يوجد مستخدمون</td></tr>"
 
     msgs_html = "".join(
         f"<div class='feed-item'>"
         f"<div class='fi-icon {'fi-cmd' if m.get('cmd') else 'fi-msg'}'>"
-        f"{'âڑ،' if m.get('cmd') else 'ًں’¬'}</div>"
-        f"<div class='fi-text'><div class='fi-main'>{'ط±ط¯ ط§ظ„ط¨ظˆطھ: ' if m.get('cmd') == 'assistant' else ''}{esc((m.get('text') or m.get('cmd') or '---')[:80])}</div>"
+        f"{'⚡' if m.get('cmd') else '💬'}</div>"
+        f"<div class='fi-text'><div class='fi-main'>{'رد البوت: ' if m.get('cmd') == 'assistant' else ''}{esc((m.get('text') or m.get('cmd') or '---')[:80])}</div>"
         f"<div class='fi-time'>{str(m.get('time',''))[:16]} | ID: {esc(m.get('uid',''))}</div></div></div>"
         for m in s["recent_msgs"]
     )
@@ -380,10 +380,10 @@ def _dashboard_html(s: dict) -> str:
 
     def _feat_card(f):
         fid = esc(f.get("id", ""))
-        fname = esc(f.get("feature_name", "ظ…ظٹط²ط©"))
+        fname = esc(f.get("feature_name", "ميزة"))
         fdesc = esc(f.get("description", ""))
         fdate = str(f.get("added_at", ""))[:10]
-        status = "ظ…ط³ظˆط¯ط© ط؛ظٹط± ظ…ظپط¹ظ‘ظ„ط©" if not f.get("runtime_enabled") else "ظ…ظپط¹ظ‘ظ„ط©"
+        status = "مسودة غير مفعّلة" if not f.get("runtime_enabled") else "مفعّلة"
         cmds_tags = "".join("<span class='cmd-tag'>" + esc(c) + "</span>" for c in (f.get("commands") or []))
         return (
             "<div class='feat-card' id='fc-" + fid + "'>"
@@ -391,14 +391,14 @@ def _dashboard_html(s: dict) -> str:
             "<p style='color:#888;font-size:.85rem;margin-top:4px'>" + fdesc + "</p>"
             "<span class='badge-blue'>" + status + "</span>"
             "<div style='margin-top:8px'>" + cmds_tags + "</div>"
-            "<div style='color:#555;font-size:.75rem;margin-top:8px'>ًں“… " + fdate + "</div></div>"
+            "<div style='color:#555;font-size:.75rem;margin-top:8px'>📅 " + fdate + "</div></div>"
             "<div style='display:flex;flex-direction:column;gap:6px'>"
-            "<button class='btn-sm btn-blue' onclick='showCode(\"" + fid + "\")'>ًں“‹ ظƒظˆط¯</button>"
-            "<button class='btn-sm btn-red' onclick='delFeat(\"" + fid + "\")'>ًں—‘ï¸ڈ ط­ط°ظپ</button>"
+            "<button class='btn-sm btn-blue' onclick='showCode(\"" + fid + "\")'>📋 كود</button>"
+            "<button class='btn-sm btn-red' onclick='delFeat(\"" + fid + "\")'>🗑️ حذف</button>"
             "</div></div>"
         )
     feats_html = "".join(_feat_card(f) for f in s["features"]) if s["features"] else \
-        "<div style='text-align:center;padding:40px;color:#555'><div style='font-size:3rem;margin-bottom:12px'>ًں§ </div><p>ظ„ظ… طھظڈط¶ظپ ظ…ظٹط²ط§طھ ط¨ط¹ط¯</p></div>"
+        "<div style='text-align:center;padding:40px;color:#555'><div style='font-size:3rem;margin-bottom:12px'>🧠</div><p>لم تُضف ميزات بعد</p></div>"
 
     feats_json = json.dumps(s["features"], ensure_ascii=False)
     now = datetime.now().strftime("%Y/%m/%d %H:%M")
@@ -407,7 +407,7 @@ def _dashboard_html(s: dict) -> str:
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ظ„ظˆط­ط© ط§ظ„طھط­ظƒظ… â€” ط¨ظˆطھ ط®ط§ظ„ط¯</title>
+<title>لوحة التحكم — بوت خالد</title>
 <style>
 :root{{--bg:#0f0c29;--bg2:#1a1740;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.1);--purple:#7c6bff;--green:#4ade80;--red:#f87171;--blue:#60a5fa;--text:#e2e0ff;--muted:#9090b0}}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -485,54 +485,54 @@ select{{background:rgba(255,255,255,.07);border:1px solid var(--border);border-r
 </head>
 <body>
 <aside class="sidebar">
-  <div class="s-logo"><div class="icon">ًں¤–</div><div><h2>ط¨ظˆطھ ط®ط§ظ„ط¯ ط§ظ„ط±ظ‚ظ…ظٹ</h2><small>ظ„ظˆط­ط© طھط­ظƒظ… ط®ط§طµط©</small></div></div>
+  <div class="s-logo"><div class="icon">🤖</div><div><h2>بوت خالد الرقمي</h2><small>لوحة تحكم خاصة</small></div></div>
   <nav>
-    <button class="nav-a active" onclick="show('overview',this)"><span class="ni">ًں“ٹ</span>ظ„ظˆط­ط© ط§ظ„ظ…ط¹ظ„ظˆظ…ط§طھ</button>
-    <button class="nav-a" onclick="show('bots',this)"><span class="ni">ًں¤–</span>ط§ظ„ط¨ظˆطھط§طھ ط§ظ„ظپط±ط¹ظٹط©</button>
-    <button class="nav-a" onclick="show('users',this)"><span class="ni">ًں‘¥</span>ط§ظ„ظ…ط³طھط®ط¯ظ…ظˆظ†</button>
-    <button class="nav-a" onclick="show('messages',this)"><span class="ni">ًں’¬</span>ط§ظ„ط±ط³ط§ط¦ظ„</button>
-    <button class="nav-a" onclick="show('prompt',this)"><span class="ni">ًں§ </span>ظˆظƒظٹظ„ ط§ظ„ط°ظƒط§ط،</button>
-    <button class="nav-a" onclick="show('features',this)"><span class="ni">âڑ،</span>ط§ظ„ظ…ظٹط²ط§طھ ط§ظ„ظ…ظڈط¶ط§ظپط©</button>
-    <button class="nav-a" onclick="show('broadcast',this)"><span class="ni">ًں“¢</span>ط§ظ„ط¨ط«</button>
-    <button class="nav-a" onclick="show('assistant',this)"><span class="ni">ًں’،</span>ط§ظ„ظ…ط³ط§ط¹ط¯ ط§ظ„ط°ظƒظٹ</button>
-    <a class="nav-a" href="/vision"><span class="ni">ًں‘پï¸ڈ</span>ط§ظ„ط±ط¤ظٹط© ظˆط§ظ„ظƒط§ظ…ظٹط±ط§</a>
+    <button class="nav-a active" onclick="show('overview',this)"><span class="ni">📊</span>لوحة المعلومات</button>
+    <button class="nav-a" onclick="show('bots',this)"><span class="ni">🤖</span>البوتات الفرعية</button>
+    <button class="nav-a" onclick="show('users',this)"><span class="ni">👥</span>المستخدمون</button>
+    <button class="nav-a" onclick="show('messages',this)"><span class="ni">💬</span>الرسائل</button>
+    <button class="nav-a" onclick="show('prompt',this)"><span class="ni">🧠</span>وكيل الذكاء</button>
+    <button class="nav-a" onclick="show('features',this)"><span class="ni">⚡</span>الميزات المُضافة</button>
+    <button class="nav-a" onclick="show('broadcast',this)"><span class="ni">📢</span>البث</button>
+    <button class="nav-a" onclick="show('assistant',this)"><span class="ni">💡</span>المساعد الذكي</button>
+    <a class="nav-a" href="/vision"><span class="ni">👁️</span>الرؤية والكاميرا</a>
     {PLATFORM_NAV}
-    <a class="nav-a" href="https://t.me/khaleddigitalbot" target="_blank"><span class="ni">ًں“¨</span>ط§ظ„ط¨ظˆطھ ط§ظ„ط±ط¦ظٹط³ظٹ</a>
+    <a class="nav-a" href="https://t.me/khaleddigitalbot" target="_blank"><span class="ni">📨</span>البوت الرئيسي</a>
   </nav>
   <div class="s-foot">
-    <div style="color:var(--muted);font-size:.75rem;margin-bottom:8px">ط¢ط®ط± طھط­ط¯ظٹط«: <span id="lu">--</span></div>
-    <a href="/logout" style="display:block;text-align:center;text-decoration:none;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:8px;font-size:.82rem">ًںڑھ ط®ط±ظˆط¬</a>
+    <div style="color:var(--muted);font-size:.75rem;margin-bottom:8px">آخر تحديث: <span id="lu">--</span></div>
+    <a href="/logout" style="display:block;text-align:center;text-decoration:none;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:8px;font-size:.82rem">🚪 خروج</a>
   </div>
 </aside>
 
 <main class="main">
   <div class="topbar">
-    <div><h1 id="pg-title">ًں“ٹ ظ„ظˆط­ط© ط§ظ„ظ…ط¹ظ„ظˆظ…ط§طھ</h1><div class="meta">{now} | ط§ظ„ظ…ط±ط¬ط¹ظٹط© ط§ظ„ط£ط³ط§ط³ظٹط©: ط§ظ„ظ…ظ‡ظ†ط¯ط³ ط®ط§ظ„ط¯</div></div>
+    <div><h1 id="pg-title">📊 لوحة المعلومات</h1><div class="meta">{now} | المرجعية الأساسية: المهندس خالد</div></div>
     <div class="top-actions">
-      <button class="btn btn-outline" onclick="refresh()">ًں”„ طھط­ط¯ظٹط«</button>
-      <button class="btn btn-primary" onclick="show('prompt',null)">âœ¨ ط¥ط¶ط§ظپط© ظ…ظٹط²ط©</button>
+      <button class="btn btn-outline" onclick="refresh()">🔄 تحديث</button>
+      <button class="btn btn-primary" onclick="show('prompt',null)">✨ إضافة ميزة</button>
     </div>
   </div>
 
   <!-- Overview -->
   <div id="sec-overview" class="section active">
     <div class="grid g4" id="cards">
-      <div class="stat-c"><div class="ic">ًں‘¥</div><div class="num" id="s-u">{s["user_count"]}</div><div class="lbl">ط§ظ„ظ…ط³طھط®ط¯ظ…ظˆظ†</div></div>
-      <div class="stat-c"><div class="ic">ًں’¬</div><div class="num" id="s-m">{s["msg_count"]}</div><div class="lbl">ط§ظ„ط±ط³ط§ط¦ظ„</div></div>
-      <div class="stat-c"><div class="ic">ًں¤–</div><div class="num" id="s-b">{s["bot_count"]}</div><div class="lbl">ط§ظ„ط¨ظˆطھط§طھ ط§ظ„ظپط±ط¹ظٹط©</div></div>
-      <div class="stat-c"><div class="ic">âڑ،</div><div class="num" id="s-f">{s["feature_count"]}</div><div class="lbl">ظ…ط³ظˆط¯ط§طھ ط§ظ„ظ…ظٹط²ط§طھ</div></div>
-      <div class="stat-c"><div class="ic">ًں“…</div><div class="num" id="s-tv">{s["today_visitors"]}</div><div class="lbl">ط²ظˆط§ط± ط§ظ„ظٹظˆظ…</div></div>
-      <div class="stat-c"><div class="ic">ًں—“ï¸ڈ</div><div class="num" id="s-mv">{s["month_visitors"]}</div><div class="lbl">ط²ظˆط§ط± ط§ظ„ط´ظ‡ط±</div></div>
-      <div class="stat-c"><div class="ic">ًں§ </div><div class="num" id="s-l">{s["learn_count"]}</div><div class="lbl">ظ…ط¹ظ„ظˆظ…ط§طھ طھط¹ظ„ظ‘ظ…ظ‡ط§</div></div>
-      <div class="stat-c"><div class="ic">âڑ ï¸ڈ</div><div class="num" id="s-e">{s["error_count"]}</div><div class="lbl">ط£ط®ط·ط§ط،</div></div>
+      <div class="stat-c"><div class="ic">👥</div><div class="num" id="s-u">{s["user_count"]}</div><div class="lbl">المستخدمون</div></div>
+      <div class="stat-c"><div class="ic">💬</div><div class="num" id="s-m">{s["msg_count"]}</div><div class="lbl">الرسائل</div></div>
+      <div class="stat-c"><div class="ic">🤖</div><div class="num" id="s-b">{s["bot_count"]}</div><div class="lbl">البوتات الفرعية</div></div>
+      <div class="stat-c"><div class="ic">⚡</div><div class="num" id="s-f">{s["feature_count"]}</div><div class="lbl">مسودات الميزات</div></div>
+      <div class="stat-c"><div class="ic">📅</div><div class="num" id="s-tv">{s["today_visitors"]}</div><div class="lbl">زوار اليوم</div></div>
+      <div class="stat-c"><div class="ic">🗓️</div><div class="num" id="s-mv">{s["month_visitors"]}</div><div class="lbl">زوار الشهر</div></div>
+      <div class="stat-c"><div class="ic">🧠</div><div class="num" id="s-l">{s["learn_count"]}</div><div class="lbl">معلومات تعلّمها</div></div>
+      <div class="stat-c"><div class="ic">⚠️</div><div class="num" id="s-e">{s["error_count"]}</div><div class="lbl">أخطاء</div></div>
     </div>
     <div class="grid g2">
       <div>
-        <div style="font-size:.95rem;font-weight:700;color:#c5b4ff;margin-bottom:12px">ًں“، ط¢ط®ط± ط§ظ„ظ†ط´ط§ط·ط§طھ</div>
+        <div style="font-size:.95rem;font-weight:700;color:#c5b4ff;margin-bottom:12px">📡 آخر النشاطات</div>
         <div class="feed" id="feed">{msgs_html}</div>
       </div>
       <div>
-        <div style="font-size:.95rem;font-weight:700;color:#c5b4ff;margin-bottom:12px">ًں“ٹ ط§ظ„ط£ظˆط§ظ…ط±</div>
+        <div style="font-size:.95rem;font-weight:700;color:#c5b4ff;margin-bottom:12px">📊 الأوامر</div>
         <div id="cmds">{cmds_html}</div>
       </div>
     </div>
@@ -540,52 +540,52 @@ select{{background:rgba(255,255,255,.07);border:1px solid var(--border);border-r
 
   <!-- Bots -->
   <div id="sec-bots" class="section">
-    <div class="sec-title">ًں¤– ط§ظ„ط¨ظˆطھط§طھ ط§ظ„ظپط±ط¹ظٹط© <span class="badge-blue">{s["bot_count"]} ط¨ظˆطھ</span></div>
-    <table><tr><th>ط§ظ„ط§ط³ظ…</th><th>ط§ظ„ظ…ط¹ط±ظپ</th><th>ط§ظ„ظ…ط§ظ„ظƒ</th><th>ط§ظ„ظ…ظٹط²ط§طھ</th><th>ط§ظ„طھط§ط±ظٹط®</th><th>ط§ظ„ط­ط§ظ„ط©</th></tr>
+    <div class="sec-title">🤖 البوتات الفرعية <span class="badge-blue">{s["bot_count"]} بوت</span></div>
+    <table><tr><th>الاسم</th><th>المعرف</th><th>المالك</th><th>الميزات</th><th>التاريخ</th><th>الحالة</th></tr>
     {bots_rows}</table>
     <div style="margin-top:14px;padding:14px;background:rgba(124,107,255,.05);border:1px solid rgba(124,107,255,.15);border-radius:10px;font-size:.85rem;color:var(--muted)">
-      ًں’، ظ„ط¥ظ†ط´ط§ط، ط¨ظˆطھ ظپط±ط¹ظٹ ط¬ط¯ظٹط¯طŒ ط§ط³طھط®ط¯ظ… <code style="color:var(--purple)">/createbot</code> ظپظٹ ط§ظ„ط¨ظˆطھطŒ ط£ظˆ ط§ط·ظ„ط¨ ظ…ظ† ظˆظƒظٹظ„ ط§ظ„ط°ظƒط§ط، ط¥ظ†ط´ط§ط،ظ‡.
+      💡 لإنشاء بوت فرعي جديد، استخدم <code style="color:var(--purple)">/createbot</code> في البوت، أو اطلب من وكيل الذكاء إنشاءه.
     </div>
   </div>
 
   <!-- Users -->
   <div id="sec-users" class="section">
-    <div class="sec-title">ًں‘¥ ط§ظ„ظ…ط³طھط®ط¯ظ…ظˆظ† <button class="btn btn-outline" onclick="loadUsers()" style="font-size:.8rem;padding:6px 12px">ًں”„</button></div>
-    <table id="users-t"><tr><th>ط§ظ„ظ…ط¹ط±ظپ</th><th>ط§ظ„ط§ط³ظ…</th><th>ط§ظ„ظٹظˆط²ط±ظ†ظٹظ…</th><th>ط¢ط®ط± ط¸ظ‡ظˆط±</th><th>ط§ظ„ط±ط³ط§ط¦ظ„</th></tr>{users_rows}</table>
+    <div class="sec-title">👥 المستخدمون <button class="btn btn-outline" onclick="loadUsers()" style="font-size:.8rem;padding:6px 12px">🔄</button></div>
+    <table id="users-t"><tr><th>المعرف</th><th>الاسم</th><th>اليوزرنيم</th><th>آخر ظهور</th><th>الرسائل</th></tr>{users_rows}</table>
   </div>
 
   <!-- Messages -->
   <div id="sec-messages" class="section">
-    <div class="sec-title">ًں’¬ ط¢ط®ط± ط§ظ„ط±ط³ط§ط¦ظ„ <button class="btn btn-outline" onclick="loadMsgs()" style="font-size:.8rem;padding:6px 12px">ًں”„</button></div>
+    <div class="sec-title">💬 آخر الرسائل <button class="btn btn-outline" onclick="loadMsgs()" style="font-size:.8rem;padding:6px 12px">🔄</button></div>
     <div class="feed" id="msgs-feed" style="max-height:480px">{msgs_html}</div>
   </div>
 
   <!-- Prompt -->
   <div id="sec-prompt" class="section">
-    <div class="sec-title">ًں§  ظˆظƒظٹظ„ ط§ظ„ط°ظƒط§ط، ط§ظ„ط§طµط·ظ†ط§ط¹ظٹ â€” ظ…ط³ظˆط¯ط§طھ ط§ظ„ظ…ظٹط²ط§طھ</div>
+    <div class="sec-title">🧠 وكيل الذكاء الاصطناعي — مسودات الميزات</div>
     <div class="prompt-box">
-      <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px">ظٹظˆظ„ظ‘ط¯ ط§ظ„ظˆظƒظٹظ„ ظ…ط³ظˆط¯ط© ظƒظˆط¯ ظ„ظ„ظ…ط±ط§ط¬ط¹ط©. ظ„ط§ طھظڈظپط¹ظ‘ظ„ ط§ظ„ظ…ظٹط²ط© طھظ„ظ‚ط§ط¦ظٹط§ظ‹ ط­طھظ‰ طھظڈط¯ظ…ط¬ ظˆطھظڈط®طھط¨ط± ظپظٹ ط§ظ„ط¨ظˆطھ.</p>
-      <textarea id="p-input" placeholder="ظ…ط«ط§ظ„: ط£ط¶ظپ ط£ظ…ط± /jokes ظٹظڈط±ط³ظ„ ظ†ظƒطھط© ط¹ط±ط¨ظٹط©&#10;ط£ظˆ: ط§ط¬ط¹ظ„ ط§ظ„ط¨ظˆطھ ظٹط±ط³ظ„ طھظ‚ط±ظٹط± ظٹظˆظ…ظٹ ظ„ظ„ظ‚ظ†ط§ط©&#10;ط£ظˆ: ط£ط¶ظپ ط¨ظˆطھ ظ…طھط®طµطµ ظ„ظ„ط·ظ„ط§ط¨"></textarea>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px">يولّد الوكيل مسودة كود للمراجعة. لا تُفعّل الميزة تلقائياً حتى تُدمج وتُختبر في البوت.</p>
+      <textarea id="p-input" placeholder="مثال: أضف أمر /jokes يُرسل نكتة عربية&#10;أو: اجعل البوت يرسل تقرير يومي للقناة&#10;أو: أضف بوت متخصص للطلاب"></textarea>
       <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center">
-        <button class="btn btn-primary" onclick="doPrompt()" id="p-btn">âœ¨ ط¥ظ†ط´ط§ط، ظ…ط³ظˆط¯ط©</button>
-        <button class="btn btn-outline" onclick="quickFeature('service')">â‍• ط¥ط¶ط§ظپط© ط®ط¯ظ…ط©</button>
-        <button class="btn btn-outline" onclick="quickFeature('feature')">ًں§© ط¥ط¶ط§ظپط© ط®ط§طµظٹط©</button>
-        <button class="btn btn-outline" onclick="quickFeature('agent')">ًں¤– ط¥ط¶ط§ظپط© ظˆظƒظٹظ„</button>
-        <button class="btn btn-outline" onclick="teachAgent()">ًں“ڑ طھظ„ظ‚ظٹظ† ط§ظ„ظˆظƒظٹظ„</button>
-        <button class="btn btn-outline" onclick="quickFeature('public')">ًں“£ ظ…ظٹط²ط© طھط¸ظ‡ط± ظ„ظ„ط¬ظ…ظٹط¹</button>
-        <button class="btn btn-outline" onclick="document.getElementById('p-input').value=''">ًں—‘ï¸ڈ ظ…ط³ط­</button>
+        <button class="btn btn-primary" onclick="doPrompt()" id="p-btn">✨ إنشاء مسودة</button>
+        <button class="btn btn-outline" onclick="quickFeature('service')">➕ إضافة خدمة</button>
+        <button class="btn btn-outline" onclick="quickFeature('feature')">🧩 إضافة خاصية</button>
+        <button class="btn btn-outline" onclick="quickFeature('agent')">🤖 إضافة وكيل</button>
+        <button class="btn btn-outline" onclick="teachAgent()">📚 تلقين الوكيل</button>
+        <button class="btn btn-outline" onclick="quickFeature('public')">📣 ميزة تظهر للجميع</button>
+        <button class="btn btn-outline" onclick="document.getElementById('p-input').value=''">🗑️ مسح</button>
         <select id="p-tpl" onchange="fillTpl(this)">
-          <option value="">âڑ، ظ‚ظˆط§ظ„ط¨ ط³ط±ظٹط¹ط©...</option>
-          <option value="ط£ط¶ظپ ط£ظ…ط± /dailytip ظٹظڈط±ط³ظ„ ظ†طµظٹط­ط© ظٹظˆظ…ظٹط© ظ…ظپظٹط¯ط© ط¨ط§ظ„ط¹ط±ط¨ظٹط©">ًں“Œ ظ†طµط§ط¦ط­ ظٹظˆظ…ظٹط©</option>
-          <option value="ط£ط¶ظپ ظ…ظٹط²ط© طھط­ظ„ظٹظ„ ط§ظ„ظ†طµظˆطµ ط§ظ„ط¹ط±ط¨ظٹط©">ًں”چ طھط­ظ„ظٹظ„ ظ†طµظˆطµ</option>
-          <option value="ط£ط¶ظپ ظ†ط¸ط§ظ… ظ†ظ‚ط§ط· ظˆظ…ظƒط§ظپط¢طھ ظ„ظ„ظ…ط³طھط®ط¯ظ…ظٹظ† ط§ظ„ظ†ط´ط·ظٹظ†">ًںڈ† ظ†ط¸ط§ظ… ظ†ظ‚ط§ط·</option>
-          <option value="ط£ط¶ظپ ط£ظ…ط± /weather ظٹط¹ط±ط¶ ط­ط§ظ„ط© ط§ظ„ط·ظ‚ط³ ظ„ط£ظٹ ظ…ط¯ظٹظ†ط©">ًںŒ¤ï¸ڈ ط­ط§ظ„ط© ط§ظ„ط·ظ‚ط³</option>
-          <option value="ط£ط¶ظپ ظ‚طµطµ ظˆط±ظˆط§ظٹط§طھ ط¹ط±ط¨ظٹط© ظٹظˆظ…ظٹط©">ًں“ڑ ظ‚طµطµ ظٹظˆظ…ظٹط©</option>
-          <option value="ط£ط¶ظپ ظ…ظٹط²ط© طھظˆظ„ظٹط¯ طµظˆط± ط¨ط§ظ„ط°ظƒط§ط، ط§ظ„ط§طµط·ظ†ط§ط¹ظٹ ظ…ط¹ ظˆطµظپ ط¹ط±ط¨ظٹ">ًںژ¨ طھظˆظ„ظٹط¯ طµظˆط±</option>
+          <option value="">⚡ قوالب سريعة...</option>
+          <option value="أضف أمر /dailytip يُرسل نصيحة يومية مفيدة بالعربية">📌 نصائح يومية</option>
+          <option value="أضف ميزة تحليل النصوص العربية">🔍 تحليل نصوص</option>
+          <option value="أضف نظام نقاط ومكافآت للمستخدمين النشطين">🏆 نظام نقاط</option>
+          <option value="أضف أمر /weather يعرض حالة الطقس لأي مدينة">🌤️ حالة الطقس</option>
+          <option value="أضف قصص وروايات عربية يومية">📚 قصص يومية</option>
+          <option value="أضف ميزة توليد صور بالذكاء الاصطناعي مع وصف عربي">🎨 توليد صور</option>
         </select>
       </div>
       <p style="color:var(--muted);font-size:.78rem;margin-top:10px">
-        ط§ظ„طھط¹ظ„ظٹظ…ط§طھ ط§ظ„ظ…ط­ظپظˆط¸ط© طھظڈط¶ط§ظپ ط¥ظ„ظ‰ ط³ظٹط§ظ‚ ط±ط¯ظˆط¯ ط§ظ„ظˆظƒظٹظ„. ظ…ط³ظˆط¯ط§طھ ط§ظ„ظ…ظٹط²ط§طھ ظ„ط§ طھط¹ظ…ظ„ ظƒط£ظˆط§ظ…ط± ط­طھظ‰ ظٹط¯ظ…ط¬ظ‡ط§ ط§ظ„ظ…ط§ظ„ظƒ ظˆظٹط®طھط¨ط±ظ‡ط§.
+        التعليمات المحفوظة تُضاف إلى سياق ردود الوكيل. مسودات الميزات لا تعمل كأوامر حتى يدمجها المالك ويختبرها.
       </p>
       <div class="prompt-result" id="p-result"><div id="p-content"></div></div>
     </div>
@@ -593,19 +593,19 @@ select{{background:rgba(255,255,255,.07);border:1px solid var(--border);border-r
 
   <!-- Features -->
   <div id="sec-features" class="section">
-    <div class="sec-title">âڑ، ط§ظ„ظ…ظٹط²ط§طھ ط§ظ„ظ…ظڈط¶ط§ظپط© <button class="btn btn-outline" onclick="loadFeats()" style="font-size:.8rem;padding:6px 12px">ًں”„</button></div>
+    <div class="sec-title">⚡ الميزات المُضافة <button class="btn btn-outline" onclick="loadFeats()" style="font-size:.8rem;padding:6px 12px">🔄</button></div>
     <div id="feats-list">{feats_html}</div>
   </div>
 
   <!-- Broadcast -->
   <div id="sec-broadcast" class="section">
-    <div class="sec-title">ًں“¢ ط¨ط« ط±ط³ط§ظ„ط© ظ„ط¬ظ…ظٹط¹ ط§ظ„ظ…ط³طھط®ط¯ظ…ظٹظ†</div>
+    <div class="sec-title">📢 بث رسالة لجميع المستخدمين</div>
     <div style="padding:20px;background:rgba(255,255,255,.04);border-radius:12px">
-      <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px">âڑ ï¸ڈ ط³طھظڈط±ط³ظ„ ظ„ط¬ظ…ظٹط¹ ط§ظ„ظ…ط³طھط®ط¯ظ…ظٹظ†.</p>
-      <textarea id="bc-text" placeholder="ظ†طµ ط±ط³ط§ظ„ط© ط§ظ„ط¨ط«..."></textarea>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px">⚠️ ستُرسل لجميع المستخدمين.</p>
+      <textarea id="bc-text" placeholder="نص رسالة البث..."></textarea>
       <div style="display:flex;gap:10px;margin-top:12px;align-items:center">
-        <button class="btn btn-primary" onclick="doBroadcast()" id="bc-btn">ًں“¢ ط¥ط±ط³ط§ظ„</button>
-        <button class="btn btn-outline" onclick="sendToMe()">ًں“¨ ط¥ط±ط³ط§ظ„ظٹظ‘ ظپظ‚ط· (ط§ط®طھط¨ط§ط±)</button>
+        <button class="btn btn-primary" onclick="doBroadcast()" id="bc-btn">📢 إرسال</button>
+        <button class="btn btn-outline" onclick="sendToMe()">📨 إرساليّ فقط (اختبار)</button>
         <span id="bc-res" style="color:var(--green);font-size:.85rem"></span>
       </div>
     </div>
@@ -613,13 +613,13 @@ select{{background:rgba(255,255,255,.07);border:1px solid var(--border);border-r
 
   <!-- Assistant -->
   <div id="sec-assistant" class="section">
-    <div class="sec-title">ًں’، ط§ظ„ظ…ط³ط§ط¹ط¯ ط§ظ„ط°ظƒظٹ</div>
+    <div class="sec-title">💡 المساعد الذكي</div>
     <div class="chat-msgs" id="chat-msgs">
-      <div class="cmsg bot"><div class="cbubble">ًں‘‹ ظ…ط±ط­ط¨ط§ظ‹! ط£ظ†ط§ ظ…ط³ط§ط¹ط¯ظƒ ط§ظ„ط°ظƒظٹ ظ„ظ„ظˆط­ط© ط§ظ„طھط­ظƒظ….</div></div>
+      <div class="cmsg bot"><div class="cbubble">👋 مرحباً! أنا مساعدك الذكي للوحة التحكم.</div></div>
     </div>
     <div class="chat-row">
-      <input type="text" id="chat-in" placeholder="ط§ط³ط£ظ„ ط£ظٹ ط´ظٹط،..." onkeypress="if(event.key==='Enter')sendChat()">
-      <button class="btn btn-primary" onclick="sendChat()">ط¥ط±ط³ط§ظ„</button>
+      <input type="text" id="chat-in" placeholder="اسأل أي شيء..." onkeypress="if(event.key==='Enter')sendChat()">
+      <button class="btn btn-primary" onclick="sendChat()">إرسال</button>
     </div>
   </div>
 </main>
@@ -628,8 +628,8 @@ select{{background:rgba(255,255,255,.07);border:1px solid var(--border);border-r
 <div id="code-modal">
   <div class="modal-inner">
     <div style="display:flex;justify-content:space-between;margin-bottom:14px">
-      <strong style="color:var(--purple)">ًں“‹ ظƒظˆط¯ ط§ظ„ظ…ظٹط²ط©</strong>
-      <button onclick="document.getElementById('code-modal').style.display='none'" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem">âœ•</button>
+      <strong style="color:var(--purple)">📋 كود الميزة</strong>
+      <button onclick="document.getElementById('code-modal').style.display='none'" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem">✕</button>
     </div>
     <pre id="modal-code"></pre>
   </div>
@@ -639,9 +639,9 @@ select{{background:rgba(255,255,255,.07);border:1px solid var(--border);border-r
 
 <script>
 const featsData = {feats_json};
-const sectionTitles = {{overview:'ًں“ٹ ظ„ظˆط­ط© ط§ظ„ظ…ط¹ظ„ظˆظ…ط§طھ',bots:'ًں¤– ط§ظ„ط¨ظˆطھط§طھ',users:'ًں‘¥ ط§ظ„ظ…ط³طھط®ط¯ظ…ظˆظ†',messages:'ًں’¬ ط§ظ„ط±ط³ط§ط¦ظ„',prompt:'ًں§  ظˆظƒظٹظ„ ط§ظ„ط°ظƒط§ط،',features:'âڑ، ط§ظ„ظ…ظٹط²ط§طھ',broadcast:'ًں“¢ ط§ظ„ط¨ط«',assistant:'ًں’، ط§ظ„ظ…ط³ط§ط¹ط¯'}};
+const sectionTitles = {{overview:'📊 لوحة المعلومات',bots:'🤖 البوتات',users:'👥 المستخدمون',messages:'💬 الرسائل',prompt:'🧠 وكيل الذكاء',features:'⚡ الميزات',broadcast:'📢 البث',assistant:'💡 المساعد'}};
 
-// â”€â”€ Nav â”€â”€
+// ── Nav ──
 function show(name, btn) {{
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById('sec-'+name).classList.add('active');
@@ -651,7 +651,7 @@ function show(name, btn) {{
   if(t) document.getElementById('pg-title').textContent = t;
 }}
 
-// â”€â”€ WebSocket â”€â”€
+// ── WebSocket ──
 let ws, wsr = 0;
 function wsConnect() {{
   const proto = location.protocol==='https:'?'wss:':'ws:';
@@ -678,136 +678,136 @@ function updateStats(d) {{
   document.getElementById('lu').textContent = new Date().toLocaleTimeString('ar');
   if(d.recent_msgs) {{
     document.getElementById('feed').innerHTML = d.recent_msgs.slice(0,15).map(m=>
-      `<div class="feed-item"><div class="fi-icon ${{m.cmd?'fi-cmd':'fi-msg'}}">${{m.cmd?'âڑ،':'ًں’¬'}}</div><div class="fi-text"><div class="fi-main">${{m.cmd==='assistant'?'ط±ط¯ ط§ظ„ط¨ظˆطھ: ':''}}${{esc((m.text||m.cmd||'---').substring(0,70))}}</div><div class="fi-time">${{(m.time||'').substring(0,16)}} | ${{m.uid}}</div></div></div>`
+      `<div class="feed-item"><div class="fi-icon ${{m.cmd?'fi-cmd':'fi-msg'}}">${{m.cmd?'⚡':'💬'}}</div><div class="fi-text"><div class="fi-main">${{m.cmd==='assistant'?'رد البوت: ':''}}${{esc((m.text||m.cmd||'---').substring(0,70))}}</div><div class="fi-time">${{(m.time||'').substring(0,16)}} | ${{m.uid}}</div></div></div>`
     ).join('');
   }}
 }}
 
 function esc(s){{ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }}
 
-// â”€â”€ Refresh â”€â”€
+// ── Refresh ──
 async function refresh() {{
   try {{
     const r = await fetch('/api/stats');
     updateStats(await r.json());
-    toast('âœ… طھظ… ط§ظ„طھط­ط¯ظٹط«','ok');
-  }} catch{{ toast('â‌Œ ظپط´ظ„ ط§ظ„طھط­ط¯ظٹط«','err'); }}
+    toast('✅ تم التحديث','ok');
+  }} catch{{ toast('❌ فشل التحديث','err'); }}
 }}
 setInterval(refresh, 30000);
 
-// â”€â”€ Prompt â”€â”€
+// ── Prompt ──
 async function doPrompt() {{
   const txt = document.getElementById('p-input').value.trim();
-  if(!txt){{ toast('âڑ ï¸ڈ ط£ط¯ط®ظ„ ط§ظ„ط·ظ„ط¨','err'); return; }}
+  if(!txt){{ toast('⚠️ أدخل الطلب','err'); return; }}
   const btn = document.getElementById('p-btn');
-  btn.disabled=true; btn.innerHTML='<span class="spin"></span>ط¬ط§ط±ظٹ ط§ظ„ظ…ط¹ط§ظ„ط¬ط©...';
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>جاري المعالجة...';
   try {{
     const r = await fetch('/api/prompt',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{prompt:txt}})}});
     const d = await r.json();
     const res = document.getElementById('p-result');
     const ct  = document.getElementById('p-content');
-    if(d.error) {{ ct.innerHTML=`<span style="color:var(--red)">â‌Œ ${{esc(d.error)}}</span>`; }}
+    if(d.error) {{ ct.innerHTML=`<span style="color:var(--red)">❌ ${{esc(d.error)}}</span>`; }}
     else {{
-      ct.innerHTML = `<b style="color:#fff">ًں“Œ ${{esc(d.feature_name||'ظ…ظٹط²ط©')}}</b><p style="color:var(--muted);margin:6px 0">${{esc(d.description||'')}}</p>`
+      ct.innerHTML = `<b style="color:#fff">📌 ${{esc(d.feature_name||'ميزة')}}</b><p style="color:var(--muted);margin:6px 0">${{esc(d.description||'')}}</p>`
         + (d.commands||[]).map(c=>`<span class="cmd-tag">${{esc(c)}}</span>`).join('')
-       + `<span class="badge-blue">ظ…ط³ظˆط¯ط© ط؛ظٹط± ظ…ظپط¹ظ‘ظ„ط©</span><details style="margin-top:10px"><summary style="cursor:pointer;color:var(--purple)">ًں‘پï¸ڈ ظ…ط³ظˆط¯ط© ط§ظ„ظƒظˆط¯</summary><pre>${{esc(d.code||'')}}</pre></details>`;
+       + `<span class="badge-blue">مسودة غير مفعّلة</span><details style="margin-top:10px"><summary style="cursor:pointer;color:var(--purple)">👁️ مسودة الكود</summary><pre>${{esc(d.code||'')}}</pre></details>`;
       featsData.push(d);
-      toast('âœ… ط­ظڈظپط¸طھ ط§ظ„ظ…ط³ظˆط¯ط© ظ„ظ„ظ…ط±ط§ط¬ط¹ط©ط› ظ„ظ… طھظڈظپط¹ظ‘ظ„.','ok');
+      toast('✅ حُفظت المسودة للمراجعة؛ لم تُفعّل.','ok');
     }}
     res.style.display='block';
-  }} catch(e){{ toast('â‌Œ ط®ط·ط£ ظپظٹ ط§ظ„ط§طھطµط§ظ„','err'); }}
-  finally{{ btn.disabled=false; btn.innerHTML='âœ¨ طھظ†ظپظٹط° ط§ظ„ط·ظ„ط¨'; }}
+  }} catch(e){{ toast('❌ خطأ في الاتصال','err'); }}
+  finally{{ btn.disabled=false; btn.innerHTML='✨ تنفيذ الطلب'; }}
 }}
 function fillTpl(s){{ if(s.value) document.getElementById('p-input').value=s.value; s.value=''; }}
 async function quickFeature(kind) {{
   const input = document.getElementById('p-input');
   const txt = input.value.trim();
-  if(!txt){{ toast('âڑ ï¸ڈ ط§ظƒطھط¨ ظˆطµظپ ط§ظ„ط®ط¯ظ…ط© ط£ظˆظ„ط§ظ‹','err'); input.focus(); return; }}
+  if(!txt){{ toast('⚠️ اكتب وصف الخدمة أولاً','err'); input.focus(); return; }}
   const publicFeature = kind === 'public' || kind === 'service' || kind === 'feature';
   const actualKind = kind === 'public' ? 'feature' : kind;
   try {{
     const r = await fetch('/api/prompt',{{method:'POST',headers:{{'Content-Type':'application/json'}},
       body:JSON.stringify({{prompt:txt,kind:actualKind,public:publicFeature}})}});
     const d = await r.json();
-    if(d.error) return toast('â‌Œ '+d.error,'err');
+    if(d.error) return toast('❌ '+d.error,'err');
     featsData.push(d); loadFeats();
-     toast('âœ… ط­ظڈظپط¸طھ ط§ظ„ظ…ط³ظˆط¯ط©ط› ظ„ظ… طھظڈظپط¹ظ‘ظ„ ط¨ط¹ط¯.','ok');
-  }} catch(e){{ toast('â‌Œ طھط¹ط°ط± طھظ†ظپظٹط° ط§ظ„ط·ظ„ط¨','err'); }}
+     toast('✅ حُفظت المسودة؛ لم تُفعّل بعد.','ok');
+  }} catch(e){{ toast('❌ تعذر تنفيذ الطلب','err'); }}
 }}
 async function teachAgent() {{
   const input = document.getElementById('p-input');
   const instruction = input.value.trim();
-  if(!instruction){{ toast('âڑ ï¸ڈ ط§ظƒطھط¨ ظ…ط§ طھط±ظٹط¯ طھظ„ظ‚ظٹظ† ط§ظ„ظˆظƒظٹظ„ ط¨ظ‡','err'); input.focus(); return; }}
+  if(!instruction){{ toast('⚠️ اكتب ما تريد تلقين الوكيل به','err'); input.focus(); return; }}
   try {{
     const r = await fetch('/api/instruct',{{method:'POST',headers:{{'Content-Type':'application/json'}},
       body:JSON.stringify({{instruction}})}});
     const d = await r.json();
-    if(d.error) return toast('â‌Œ '+d.error,'err');
-    toast('âœ… طھظ… طھظ„ظ‚ظٹظ† ط§ظ„ظˆظƒظٹظ„ ظˆط­ظپط¸ ط§ظ„ظ‚ط§ط¹ط¯ط©','ok');
+    if(d.error) return toast('❌ '+d.error,'err');
+    toast('✅ تم تلقين الوكيل وحفظ القاعدة','ok');
     input.value='';
-  }} catch(e){{ toast('â‌Œ طھط¹ط°ط± ط­ظپط¸ ط§ظ„طھظ„ظ‚ظٹظ†','err'); }}
+  }} catch(e){{ toast('❌ تعذر حفظ التلقين','err'); }}
 }}
 
-// â”€â”€ Features â”€â”€
+// ── Features ──
 async function loadFeats() {{
   const r = await fetch('/api/features');
   const d = await r.json();
   const fl = d.features||[];
   document.getElementById('feats-list').innerHTML = fl.length
-    ? fl.map(f=>`<div class="feat-card" id="fc-${{f.id||''}}"><div><b style="color:#fff">${{esc(f.feature_name||'ظ…ظٹط²ط©')}}</b><p style="color:#888;font-size:.85rem;margin-top:4px">${{esc(f.description||'')}}</p><span class="badge-blue">${{f.runtime_enabled?'ظ…ظپط¹ظ‘ظ„ط©':'ظ…ط³ظˆط¯ط© ط؛ظٹط± ظ…ظپط¹ظ‘ظ„ط©'}}</span><div style="margin-top:8px">${{(f.commands||[]).map(c=>`<span class="cmd-tag">${{esc(c)}}</span>`).join('')}}</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn-sm btn-blue" onclick="showCode('${{f.id||\"\"}}')">ًں“‹ ظƒظˆط¯</button><button class="btn-sm btn-red" onclick="delFeat('${{f.id||\"\"}}')">ًں—‘ï¸ڈ ط­ط°ظپ</button></div></div>`).join('')
-    : '<div style="text-align:center;padding:40px;color:#555">ظ„ط§ طھظˆط¬ط¯ ظ…ظٹط²ط§طھ ظ…ظڈط¶ط§ظپط© ط¨ط¹ط¯</div>';
+    ? fl.map(f=>`<div class="feat-card" id="fc-${{f.id||''}}"><div><b style="color:#fff">${{esc(f.feature_name||'ميزة')}}</b><p style="color:#888;font-size:.85rem;margin-top:4px">${{esc(f.description||'')}}</p><span class="badge-blue">${{f.runtime_enabled?'مفعّلة':'مسودة غير مفعّلة'}}</span><div style="margin-top:8px">${{(f.commands||[]).map(c=>`<span class="cmd-tag">${{esc(c)}}</span>`).join('')}}</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn-sm btn-blue" onclick="showCode('${{f.id||\"\"}}')">📋 كود</button><button class="btn-sm btn-red" onclick="delFeat('${{f.id||\"\"}}')">🗑️ حذف</button></div></div>`).join('')
+    : '<div style="text-align:center;padding:40px;color:#555">لا توجد ميزات مُضافة بعد</div>';
 }}
 function showCode(id) {{
   const f = featsData.find(x=>x.id===id);
   if(!f) return;
-  document.getElementById('modal-code').textContent = f.code||'ظ„ط§ ظٹظˆط¬ط¯ ظƒظˆط¯';
+  document.getElementById('modal-code').textContent = f.code||'لا يوجد كود';
   document.getElementById('code-modal').style.display='flex';
 }}
 async function delFeat(id) {{
-  if(!confirm('ط­ط°ظپطں')) return;
+  if(!confirm('حذف؟')) return;
   await fetch(`/api/features/${{id}}`,{{method:'DELETE'}});
   document.getElementById('fc-'+id)?.remove();
-  toast('âœ… ط­ظڈط°ظپ','ok');
+  toast('✅ حُذف','ok');
 }}
 
-// â”€â”€ Users â”€â”€
+// ── Users ──
 async function loadUsers() {{
   const r = await fetch('/api/users');
   const d = await r.json();
-  document.getElementById('users-t').innerHTML = '<tr><th>ط§ظ„ظ…ط¹ط±ظپ</th><th>ط§ظ„ط§ط³ظ…</th><th>ط§ظ„ظٹظˆط²ط±ظ†ظٹظ…</th><th>ط¢ط®ط± ط¸ظ‡ظˆط±</th><th>ط§ظ„ط±ط³ط§ط¦ظ„</th></tr>'
+  document.getElementById('users-t').innerHTML = '<tr><th>المعرف</th><th>الاسم</th><th>اليوزرنيم</th><th>آخر ظهور</th><th>الرسائل</th></tr>'
     + (d.users||[]).map(u=>`<tr><td style="font-family:monospace;color:#888">${{u.uid}}</td><td>${{esc(u.first_name||'-')}}</td><td style="color:var(--blue)">${{u.username?'@'+esc(u.username):'-'}}</td><td>${{(u.last_seen||'').substring(0,16)}}</td><td><span class="badge-blue">${{u.msg_count}}</span></td></tr>`).join('');
 }}
 
-// â”€â”€ Messages â”€â”€
+// ── Messages ──
 async function loadMsgs() {{
   const r = await fetch('/api/messages');
   const d = await r.json();
   document.getElementById('msgs-feed').innerHTML = (d.messages||[]).map(m=>
-    `<div class="feed-item"><div class="fi-icon ${{m.cmd?'fi-cmd':'fi-msg'}}">${{m.cmd?'âڑ،':'ًں’¬'}}</div><div class="fi-text"><div class="fi-main">${{esc(m.text||m.cmd||'---')}}</div><div class="fi-time">${{(m.time||'').substring(0,19)}} | ${{m.uid}}</div></div></div>`
+    `<div class="feed-item"><div class="fi-icon ${{m.cmd?'fi-cmd':'fi-msg'}}">${{m.cmd?'⚡':'💬'}}</div><div class="fi-text"><div class="fi-main">${{esc(m.text||m.cmd||'---')}}</div><div class="fi-time">${{(m.time||'').substring(0,19)}} | ${{m.uid}}</div></div></div>`
   ).join('');
 }}
 
-// â”€â”€ Broadcast â”€â”€
+// ── Broadcast ──
 async function doBroadcast() {{
   const txt = document.getElementById('bc-text').value.trim();
-  if(!txt){{ toast('âڑ ï¸ڈ ط£ط¯ط®ظ„ ط§ظ„ظ†طµ','err'); return; }}
-  if(!confirm('ط¥ط±ط³ط§ظ„ ظ„ط¬ظ…ظٹط¹ ط§ظ„ظ…ط³طھط®ط¯ظ…ظٹظ†طں')) return;
+  if(!txt){{ toast('⚠️ أدخل النص','err'); return; }}
+  if(!confirm('إرسال لجميع المستخدمين؟')) return;
   const btn = document.getElementById('bc-btn');
-  btn.disabled=true; btn.innerHTML='<span class="spin"></span>ط¬ط§ط±ظٹ ط§ظ„ط¥ط±ط³ط§ظ„...';
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>جاري الإرسال...';
   const r = await fetch('/api/broadcast',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{text:txt}})}});
   const d = await r.json();
-  document.getElementById('bc-res').textContent=`âœ… ط£ظڈط±ط³ظ„ ظ„ظ€ ${{d.sent}} ظ…ط³طھط®ط¯ظ…`;
-  btn.disabled=false; btn.innerHTML='ًں“¢ ط¥ط±ط³ط§ظ„';
-  toast(`âœ… ط£ظڈط±ط³ظ„ ظ„ظ€ ${{d.sent}} ظ…ط³طھط®ط¯ظ…`,'ok');
+  document.getElementById('bc-res').textContent=`✅ أُرسل لـ ${{d.sent}} مستخدم`;
+  btn.disabled=false; btn.innerHTML='📢 إرسال';
+  toast(`✅ أُرسل لـ ${{d.sent}} مستخدم`,'ok');
 }}
 async function sendToMe() {{
   const txt = document.getElementById('bc-text').value.trim();
-  if(!txt){{ toast('âڑ ï¸ڈ ط£ط¯ط®ظ„ ط§ظ„ظ†طµ','err'); return; }}
+  if(!txt){{ toast('⚠️ أدخل النص','err'); return; }}
   await fetch('/api/send_to_bot',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{text:txt}})}});
-  toast('âœ… ط£ظڈط±ط³ظ„ ظ„ظ„ظ…ط§ظ„ظƒ (ط§ط®طھط¨ط§ط±)','ok');
+  toast('✅ أُرسل للمالك (اختبار)','ok');
 }}
 
-// â”€â”€ Chat â”€â”€
+// ── Chat ──
 async function sendChat() {{
   const inp = document.getElementById('chat-in');
   const msg = inp.value.trim(); if(!msg) return;
@@ -816,7 +816,7 @@ async function sendChat() {{
     const r = await fetch('/api/chat',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{message:msg}})}});
     const d = await r.json();
     addMsg(d.reply||'...','bot');
-  }} catch{{ addMsg('â‌Œ ط®ط·ط£ ظپظٹ ط§ظ„ط§طھطµط§ظ„','bot'); }}
+  }} catch{{ addMsg('❌ خطأ في الاتصال','bot'); }}
 }}
 function addMsg(text, role) {{
   const box = document.getElementById('chat-msgs');
@@ -826,7 +826,7 @@ function addMsg(text, role) {{
   box.appendChild(div); box.scrollTop=box.scrollHeight;
 }}
 
-// â”€â”€ Toast â”€â”€
+// ── Toast ──
 let toastT;
 function toast(msg,type='') {{
   const t=document.getElementById('toast');
@@ -838,7 +838,7 @@ document.getElementById('lu').textContent = new Date().toLocaleTimeString('ar');
 </body>
 </html>"""
 
-# â”€â”€â”€ Routes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─── Routes ──────────────────────────────────────────────────
 routes = web.RouteTableDef()
 
 @routes.get("/")
@@ -846,7 +846,7 @@ async def root(request: web.Request):
     if _is_auth(request):
         raise web.HTTPFound("/dashboard")
     err = (
-        '<div class="error">âڑ ï¸ڈ ط£ط¶ظپ DASH_PASSWORD ط¥ظ„ظ‰ ط£ط³ط±ط§ط± ط§ظ„ظ…ط´ط±ظˆط¹ ظ„طھظپط¹ظٹظ„ ط§ظ„ط¯ط®ظˆظ„.</div>'
+        '<div class="error">⚠️ أضف DASH_PASSWORD إلى أسرار المشروع لتفعيل الدخول.</div>'
         if not DASH_PASS else ""
     )
     return web.Response(
@@ -877,9 +877,9 @@ async def login(request: web.Request):
         )
         raise resp
     err = (
-        '<div class="error">âڑ ï¸ڈ ط£ط¶ظپ DASH_PASSWORD ط¥ظ„ظ‰ ط£ط³ط±ط§ط± ط§ظ„ظ…ط´ط±ظˆط¹ ظ„طھظپط¹ظٹظ„ ط§ظ„ط¯ط®ظˆظ„.</div>'
+        '<div class="error">⚠️ أضف DASH_PASSWORD إلى أسرار المشروع لتفعيل الدخول.</div>'
         if not DASH_PASS else
-        '<div class="error">âڑ ï¸ڈ ظƒظ„ظ…ط© ط§ظ„ظ…ط±ظˆط± ط؛ظٹط± طµط­ظٹط­ط©</div>'
+        '<div class="error">⚠️ كلمة المرور غير صحيحة</div>'
     )
     return web.Response(
         text=LOGIN_HTML.replace("{error_block}", err),
@@ -970,7 +970,7 @@ async def api_send_to_bot(request: web.Request):
         return web.json_response({"error": "unauthorized"}, status=403)
     if not BOT_TOKEN:
         return web.json_response(
-            {"ok": False, "error": "ط±ظ…ط² ط§ظ„ط¨ظˆطھ ط§ظ„ط¹ط§ظ… ط؛ظٹط± ظ…ط¶ط¨ظˆط·."},
+            {"ok": False, "error": "رمز البوت العام غير مضبوط."},
             status=503,
         )
     body = await request.json()
@@ -979,19 +979,19 @@ async def api_send_to_bot(request: web.Request):
         async with aiohttp.ClientSession() as sess:
             async with sess.post(
                 f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-                json={"chat_id": int(ADMIN_ID), "text": f"ًں“ٹ ظ…ظ† ظ„ظˆط­ط© ط§ظ„طھط­ظƒظ…:\n\n{text}"}
+                json={"chat_id": int(ADMIN_ID), "text": f"📊 من لوحة التحكم:\n\n{text}"}
             ) as response:
                 result = await response.json(content_type=None)
                 if response.status != 200 or result.get("ok") is not True:
                     return web.json_response(
-                        {"ok": False, "error": "ط±ظپط¶ Telegram ط¥ط±ط³ط§ظ„ ط§ظ„ط±ط³ط§ظ„ط©."},
+                        {"ok": False, "error": "رفض Telegram إرسال الرسالة."},
                         status=502,
                     )
         return web.json_response({"ok": True})
     except Exception:
         logger.exception("Dashboard message delivery failed.")
         return web.json_response(
-            {"ok": False, "error": "طھط¹ط°ط± ط¥ط±ط³ط§ظ„ ط§ظ„ط±ط³ط§ظ„ط© ط¥ظ„ظ‰ Telegram."},
+            {"ok": False, "error": "تعذر إرسال الرسالة إلى Telegram."},
             status=502,
         )
 
@@ -1050,23 +1050,23 @@ async def vision_page(request: web.Request):
     try:
         template_text = (BASE_DIR / "templates" / "index.html").read_text(encoding="utf-8")
         page = Template(template_text).render(
-            title="ط§ظ„ط±ط¤ظٹط© ظˆط§ظ„ظƒط§ظ…ظٹط±ط§ â€” ط®ط§ظ„ط¯ ط§ظ„ط±ظ‚ظ…ظٹ",
-            owner="ط§ظ„ظ…ظ‡ظ†ط¯ط³ ط®ط§ظ„ط¯",
+            title="الرؤية والكاميرا — خالد الرقمي",
+            owner="المهندس خالد",
             can_send_to_channel=_vision_channel_available(),
         )
         return web.Response(text=page, content_type="text/html", charset="utf-8")
     except Exception:
         logger.exception("Could not render the private vision page.")
-        return web.Response(text="طھط¹ط°ط± ظپطھط­ ط®ط¯ظ…ط© ط§ظ„ط±ط¤ظٹط©.", status=500)
+        return web.Response(text="تعذر فتح خدمة الرؤية.", status=500)
 
 
 @routes.post("/api/vision/capture")
 async def api_vision_capture(request: web.Request):
     if not _is_auth(request):
-        return web.json_response({"error": "ظٹظ„ط²ظ… طھط³ط¬ظٹظ„ ط§ظ„ط¯ط®ظˆظ„."}, status=403)
+        return web.json_response({"error": "يلزم تسجيل الدخول."}, status=403)
     if not GEMINI_API_KEY:
         return web.json_response(
-            {"error": "طھط­ظ„ظٹظ„ ط§ظ„طµظˆط± ط؛ظٹط± ظ…ظ‡ظٹط£ط› ظ…ظپطھط§ط­ Gemini ط؛ظٹط± ظ…ط¶ط¨ظˆط·."},
+            {"error": "تحليل الصور غير مهيأ؛ مفتاح Gemini غير مضبوط."},
             status=503,
         )
 
@@ -1079,23 +1079,23 @@ async def api_vision_capture(request: web.Request):
         else:
             mime_type = "image/jpeg"
         if mime_type not in {"image/jpeg", "image/png", "image/webp"}:
-            return web.json_response({"error": "ظ†ظˆط¹ ط§ظ„طµظˆط±ط© ط؛ظٹط± ظ…ط¯ط¹ظˆظ…."}, status=415)
+            return web.json_response({"error": "نوع الصورة غير مدعوم."}, status=415)
         image_bytes = base64.b64decode(encoded, validate=True)
         if not image_bytes or len(image_bytes) > 8 * 1024 * 1024:
-            return web.json_response({"error": "ط­ط¬ظ… ط§ظ„طµظˆط±ط© ط؛ظٹط± طµط§ظ„ط­."}, status=413)
+            return web.json_response({"error": "حجم الصورة غير صالح."}, status=413)
         Image.MAX_IMAGE_PIXELS = 20_000_000
         with Image.open(io.BytesIO(image_bytes)) as image:
             image.verify()
     except (ValueError, TypeError, binascii.Error):
-        return web.json_response({"error": "طھط¹ط°ط± ظ‚ط±ط§ط،ط© ط§ظ„طµظˆط±ط© ط§ظ„ظ…ط±ط³ظ„ط©."}, status=400)
+        return web.json_response({"error": "تعذر قراءة الصورة المرسلة."}, status=400)
     except Exception:
-        return web.json_response({"error": "ظ…ظ„ظپ ط§ظ„طµظˆط±ط© ط؛ظٹط± طµط§ظ„ط­."}, status=400)
+        return web.json_response({"error": "ملف الصورة غير صالح."}, status=400)
 
     prompt = (
-        "ط­ظ„ظ„ ط§ظ„طµظˆط±ط© ط§ظ„ظ…ط±ط¦ظٹط© ظپط¹ظ„ظٹط§ظ‹ ط¨ط§ظ„ط¹ط±ط¨ظٹط©طŒ ط¨ط§ط®طھطµط§ط± ظˆظˆط¶ظˆط­طŒ ط¨ط§ظ„ط¹ظ†ط§ظˆظٹظ† ط§ظ„طھط§ظ„ظٹط©: "
-        "ظ…ط§ط°ط§ طھط¸ظ‡ط± ط§ظ„طµظˆط±ط©طŒ ط£ظ‡ظ… ط§ظ„ط¹ظ†ط§طµط±طŒ ط§ظ„ظ†طµظˆطµ ط§ظ„ط¸ط§ظ‡ط±ط© (ط£ظˆ ظ„ط§ ظٹظˆط¬ط¯ ظ†طµ ظˆط§ط¶ط­)طŒ "
-        "ظ…ظ„ط§ط­ط¸ط§طھ ظ…ظ‡ظ…ط©طŒ ط§ظ„ط§ط³طھظ†طھط§ط¬. ظ„ط§ طھط®ظ…ظ‘ظ† ط§ظ„ظ‡ظˆظٹط© ط£ظˆ ط§ظ„ط¹ظ…ط± ط£ظˆ ط§ظ„ظ…ظˆظ‚ط¹. "
-        "ظ„ط§ طھط¹ط±ط¶ JSON ط£ظˆ طھظپط§طµظٹظ„ طھظ‚ظ†ظٹط©."
+        "حلل الصورة المرئية فعلياً بالعربية، باختصار ووضوح، بالعناوين التالية: "
+        "ماذا تظهر الصورة، أهم العناصر، النصوص الظاهرة (أو لا يوجد نص واضح)، "
+        "ملاحظات مهمة، الاستنتاج. لا تخمّن الهوية أو العمر أو الموقع. "
+        "لا تعرض JSON أو تفاصيل تقنية."
     )
     model_url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
@@ -1126,18 +1126,18 @@ async def api_vision_capture(request: web.Request):
                 if response.status != 200:
                     logger.warning("Gemini vision request failed with HTTP %s.", response.status)
                     if response.status in {401, 403}:
-                        message = "ظ…ظپطھط§ط­ Gemini ط؛ظٹط± طµط§ظ„ط­ ط£ظˆ ظ„ط§ ظٹظ…ظ„ظƒ طµظ„ط§ط­ظٹط© طھط­ظ„ظٹظ„ ط§ظ„طµظˆط±."
+                        message = "مفتاح Gemini غير صالح أو لا يملك صلاحية تحليل الصور."
                     elif response.status == 429:
-                        message = "طھط¬ط§ظˆط²طھ ط®ط¯ظ…ط© Gemini ط­ط¯ظ‘ ط§ظ„ط·ظ„ط¨ط§طھ ط§ظ„ظ…طھط§ط­ ط­ط§ظ„ظٹط§ظ‹."
+                        message = "تجاوزت خدمة Gemini حدّ الطلبات المتاح حالياً."
                     else:
-                        message = "طھط¹ط°ط± طھط­ظ„ظٹظ„ ط§ظ„طµظˆط±ط© ط¹ط¨ط± Gemini ط­ط§ظ„ظٹط§ظ‹."
+                        message = "تعذر تحليل الصورة عبر Gemini حالياً."
                     return web.json_response({"error": message}, status=502)
                 result = await response.json(content_type=None)
     except (aiohttp.ClientError, asyncio.TimeoutError):
-        return web.json_response({"error": "ط§ظ†طھظ‡طھ ظ…ظ‡ظ„ط© ط§ظ„ط§طھطµط§ظ„ ط¨ط®ط¯ظ…ط© طھط­ظ„ظٹظ„ ط§ظ„طµظˆط±."}, status=504)
+        return web.json_response({"error": "انتهت مهلة الاتصال بخدمة تحليل الصور."}, status=504)
     except Exception:
         logger.exception("Gemini vision response parsing failed.")
-        return web.json_response({"error": "ط£ط¹ط§ط¯طھ ط®ط¯ظ…ط© ط§ظ„طھط­ظ„ظٹظ„ ط§ط³طھط¬ط§ط¨ط© ط؛ظٹط± طµط§ظ„ط­ط©."}, status=502)
+        return web.json_response({"error": "أعادت خدمة التحليل استجابة غير صالحة."}, status=502)
 
     candidates = result.get("candidates") or []
     parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
@@ -1148,7 +1148,7 @@ async def api_vision_capture(request: web.Request):
     ).strip()
     if not analysis:
         return web.json_response(
-            {"error": "ظ„ظ… طھظڈط±ط¬ط¹ ط®ط¯ظ…ط© ط§ظ„ط±ط¤ظٹط© ظ†طھظٹط¬ط© ظ†طµظٹط©ط› ظ„ظ… ظٹطھظ… ط§ط®طھظ„ط§ظ‚ طھط­ظ„ظٹظ„."},
+            {"error": "لم تُرجع خدمة الرؤية نتيجة نصية؛ لم يتم اختلاق تحليل."},
             status=502,
         )
 
@@ -1167,7 +1167,7 @@ async def api_vision_capture(request: web.Request):
                 form.add_field("chat_id", VISION_CHANNEL_ID)
                 form.add_field(
                     "caption",
-                    f"ظ†طھظٹط¬ط© طھط­ظ„ظٹظ„ ط§ظ„ط±ط¤ظٹط©\n\n{analysis[:850]}",
+                    f"نتيجة تحليل الرؤية\n\n{analysis[:850]}",
                 )
                 form.add_field(
                     "photo",
@@ -1190,7 +1190,7 @@ async def api_vision_capture(request: web.Request):
                 telegram_status = "failed"
                 logger.warning("Telegram vision delivery failed.")
 
-    # ظ„ط§ طھظڈط­ظپط¸ ط§ظ„طµظˆط±ط© ط¹ظ„ظ‰ ط§ظ„ط®ط§ط¯ظ…ط› طھط¹ط§ط¯ ظ„ظ„ظ…طھطµظپط­ ظپظ‚ط· ط¹ط¨ط± ط¨ظٹط§ظ†ط§طھ ط§ظ„ط§ظ„طھظ‚ط§ط· ط§ظ„ظ…ظˆط¬ظˆط¯ط© ظ„ط¯ظٹظ‡.
+    # لا تُحفظ الصورة على الخادم؛ تعاد للمتصفح فقط عبر بيانات الالتقاط الموجودة لديه.
     filename = f"vision_{datetime.now().strftime('%Y%m%d_%H%M%S')}.jpg"
     return web.json_response({
         "success": True,
@@ -1220,7 +1220,7 @@ async def websocket_handler(request: web.Request):
             _ws_clients.remove(ws)
     return ws
 
-# â”€â”€â”€ Background stats pusher â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─── Background stats pusher ──────────────────────────────────
 async def _stats_pusher():
     while True:
         await asyncio.sleep(6)
@@ -1235,7 +1235,7 @@ async def _stats_pusher():
             except:
                 pass
 
-# â”€â”€â”€ Run â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─── Run ──────────────────────────────────────────────────────
 async def main():
     app = web.Application(client_max_size=12 * 1024 * 1024)
     app.add_routes(routes)
@@ -1245,7 +1245,7 @@ async def main():
     await runner.setup()
     site = web.TCPSite(runner, "0.0.0.0", int(os.environ.get("PORT", 10000)))
     await site.start()
-    print(f"ًں“ٹ ظ„ظˆط­ط© ط§ظ„طھط­ظƒظ… طھط¹ظ…ظ„ ط¹ظ„ظ‰ http://0.0.0.0:5000")
+    print(f"📊 لوحة التحكم تعمل على http://0.0.0.0:5000")
     while True:
         await asyncio.sleep(3600)
 
